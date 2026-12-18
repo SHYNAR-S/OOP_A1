@@ -21,6 +21,12 @@ public class LockerRoom {
 
     // Add a new locker
     public void addLocker(int size) {
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException(
+                    "A locker size must be 1-100"
+            );
+        }
+
         if (count >= lockers.length) {
             throw new IllegalStateException("Locker room is full");
         }
